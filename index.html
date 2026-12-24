@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coleman Lee, EIT — Mechanical Engineering Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --surface-dark: #0f172a;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #0f4c81;
+      --accent-hover: #0a365c;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --amber-bg: #fffbeb;
+      --amber-text: #b45309;
+      --amber-border: #fde68a;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.22);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --max-w: 1160px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Glassmorphic Top Navigation */
+    header {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--surface-dark);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .brand-name {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-name span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    .nav-link:hover { color: var(--text); }
+    .nav-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.52rem 0.95rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow-xs);
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+    .btn-primary {
+      background: var(--surface-dark);
+      color: #fff;
+      border-color: var(--surface-dark);
+    }
+    .btn-primary:hover {
+      background: #1e293b;
+      border-color: #1e293b;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-accent:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-danger {
+      color: #b91c1c;
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.75rem;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--surface-dark) 0%, var(--accent) 65%, #38bdf8 100%);
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 2rem; }
+      .nav-links { display: none; }
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 1.1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 3.4vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 0.65rem;
+    }
+    .hero .subtitle {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      max-width: 60ch;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+    }
+    .credentials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .cred-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Right Hero Contact Card */
+    .contact-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .contact-card h3 {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .contact-label { color: var(--text-muted); font-weight: 500; }
+    .contact-item a, .contact-val {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      text-align: right;
+    }
+    .contact-item a:hover { color: var(--accent); text-decoration: underline; }
+    .tools-box {
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+    .tools-box p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+      line-height: 1.55;
+    }
+
+    /* Section Headings */
+    .section-block { margin-bottom: 3.5rem; }
+    .section-header {
+      margin-bottom: 1.35rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .filter-btn {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .filter-btn.active {
+      background: var(--surface-dark);
+      color: #fff;
+      border-color: var(--surface-dark);
+    }
+
+    /* Project Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .card-media {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .card:hover .card-img { transform: scale(1.03); }
+    .video-badge {
+      position: absolute;
+      bottom: 0.75rem;
+      right: 0.75rem;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      backdrop-filter: blur(4px);
+    }
+
+    /* NDA Engineering Blueprint Banner */
+    .card-nda-banner {
+      width: 100%;
+      height: 100%;
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(15, 76, 129, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 76, 129, 0.06) 1px, transparent 1px);
+      background-size: 22px 22px;
+      padding: 1.35rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .nda-pill {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.69rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+    .nda-highlight {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+    .nda-subnote {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .card-body {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .card-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #d97706;
+    }
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.45rem;
+      line-height: 1.3;
+    }
+    .card-metric {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.65rem;
+    }
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.15rem;
+      flex: 1;
+      line-height: 1.6;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 0.75rem;
+      margin-top: auto;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .tag {
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+    .card-arrow {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Dedicated Resume Section */
+    .resume-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .resume-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .resume-info h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .resume-info p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .resume-frame-wrap {
+      width: 100%;
+      height: 680px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-subtle);
+      position: relative;
+    }
+    .resume-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    .resume-hint {
+      margin-top: 0.85rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .resume-hint code {
+      font-family: "JetBrains Mono", monospace;
+      background: var(--surface-subtle);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2.25rem;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s ease;
+    }
+    .modal-close:hover { background: var(--border); }
+    .modal-video-wrap {
+      margin: 1.35rem 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+    .modal-video-wrap video {
+      width: 100%;
+      max-height: 460px;
+      display: block;
+    }
+    .modal-video-wrap.is-embed {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+    }
+    .modal-video-wrap.is-embed iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .modal-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+      margin: 1.25rem 0;
+    }
+    .modal-gallery img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      max-height: 320px;
+      object-fit: cover;
+    }
+    .modal-nda-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .modal-section { margin-top: 1.4rem; }
+    .modal-section h4 {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+    .modal-section p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Editor Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding-top: 0.25rem;
+    }
+    .checkbox-row input { width: 16px; height: 16px; accent-color: var(--accent); }
+    label { font-size: 0.83rem; font-weight: 600; color: var(--text); }
+    input, select, textarea {
+      padding: 0.6rem 0.8rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--surface);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    .editor-notice {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #1e3a8a;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Mobile Resume Fallback */
+    .resume-mobile-msg {
+      display: none;
+      padding: 1.5rem 1.25rem;
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-actions { display: none; }
+      .nav-inner { padding: 0.85rem 1.25rem; }
+      main { padding: 2rem 1rem 4rem; }
+      .hero { padding: 1.65rem 1.35rem; }
+      .resume-frame-wrap { display: none; }
+      .resume-mobile-msg { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">CL</span>
+        <span class="brand-name">Coleman Lee, <span>EIT</span></span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-link" href="#ongoingSection">Ongoing</a>
+        <a class="nav-link" href="#projectsSection">Projects</a>
+        <a class="nav-link" href="#resumeSection">Resume</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn" onclick="openEditor()">+ Add / Edit Projects</button>
+        <button class="btn btn-primary" onclick="exportHTML()">Export HTML</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">Mechanical Engineer &bull; Product Design</div>
+        <h1>Coleman Lee, EIT</h1>
+        <div class="subtitle">Product Design &bull; CAD &amp; Mechanical Modeling &bull; Manufacturing &amp; Tooling</div>
+        <p>
+          MEng candidate in Mechanical Engineering (Product Design) at UC Berkeley and BS in Mechanical Engineering graduate from Purdue University, with industry experience at Intel Corporation and Altec Industries. Strongly interested in mechanical design and CAD, turning engineering concepts into validated, manufacturable hardware.
+        </p>
+        <div class="hero-cta-row">
+          <a class="btn btn-accent" href="#projectsSection">Explore Projects</a>
+          <a class="btn" href="#resumeSection">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            View Resume
+          </a>
+        </div>
+        <div class="credentials">
+          <span class="cred-tag">UC Berkeley MEng '27</span>
+          <span class="cred-tag">Purdue BSME '24</span>
+          <span class="cred-tag">Certified SolidWorks Professional (CSWP)</span>
+          <span class="cred-tag">Engineer-in-Training (EIT)</span>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div>
+          <h3>Contact &amp; Links</h3>
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="contact-label">Email</span>
+              <a href="mailto:coleman0209@gmail.com">coleman0209@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Phone</span>
+              <span class="contact-val">925-303-3681</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">LinkedIn</span>
+              <a href="https://linkedin.com/in/coleman-lee" target="_blank" rel="noopener">in/coleman-lee</a>
+            </div>
+          </div>
+        </div>
+        <div class="tools-box">
+          <h3>Core Technical Stack</h3>
+          <p>SolidWorks, Siemens NX 12.0, Fusion 360, Ansys, Abaqus CAE, GD&amp;T, Teamcenter, Python, SQL</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ongoing Projects Section -->
+    <section class="section-block" id="ongoingSection">
+      <div class="section-header">
+        <div>
+          <h2>Ongoing Projects</h2>
+          <span class="section-sub">Active graduate coursework and design builds in progress</span>
+        </div>
+      </div>
+      <div class="grid" id="ongoingGrid"></div>
+    </section>
+
+    <!-- Completed Projects Section -->
+    <section class="section-block" id="projectsSection">
+      <div class="section-header">
+        <div>
+          <h2>Completed Projects &amp; Industry Experience</h2>
+          <span class="section-sub">Select any card to inspect engineering details, photos, and demo videos</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" id="filterBar">
+          <button class="filter-btn active" data-filter="All">All Projects</button>
+          <button class="filter-btn" data-filter="Product Design">Product Design</button>
+          <button class="filter-btn" data-filter="Structural & FEA">Structural &amp; FEA</button>
+          <button class="filter-btn" data-filter="Manufacturing">Manufacturing</button>
+        </div>
+      </div>
+
+      <div class="grid" id="projectGrid"></div>
+    </section>
+
+    <!-- Resume Section -->
+    <section class="section-block" id="resumeSection">
+      <div class="section-header">
+        <div>
+          <h2>Resume</h2>
+          <span class="section-sub">View online or download the PDF directly</span>
+        </div>
+      </div>
+
+      <div class="resume-card">
+        <div class="resume-toolbar">
+          <div class="resume-info">
+            <h3>Coleman_Lee_Resume.pdf</h3>
+            <p>Mechanical Engineering &bull; UC Berkeley MEng &amp; Purdue BSME</p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <a class="btn" href="media/Coleman_Lee_Resume.pdf" target="_blank" rel="noopener">Open in New Tab</a>
+            <a class="btn btn-primary" href="media/Coleman_Lee_Resume.pdf" download="Coleman_Lee_Resume.pdf">Download PDF</a>
+          </div>
+        </div>
+        <div class="resume-frame-wrap">
+          <iframe src="media/Coleman_Lee_Resume.pdf#view=FitH" title="Coleman Lee Resume"></iframe>
+        </div>
+        <div class="resume-mobile-msg">
+          <p>Mobile browsers often clip embedded PDFs. Use <strong>Open in New Tab</strong> or <strong>Download PDF</strong> above to view the full resume cleanly.</p>
+        </div>
+        <p class="resume-hint">
+          To activate the embedded viewer, drop your resume file into your <code>media/</code> folder named <code>Coleman_Lee_Resume.pdf</code>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Coleman Lee, EIT &bull; Built for Mechanical Engineering &amp; Product Design &bull;
+    <a href="mailto:coleman0209@gmail.com">coleman0209@gmail.com</a>
+  </footer>
+
+  <!-- Case Study Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal('detailModal')">
+    <div class="modal" id="detailContent"></div>
+  </div>
+
+  <!-- Add / Manage Projects Modal -->
+  <div class="modal-backdrop" id="editorModal" onclick="if(event.target===this) closeModal('editorModal')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('editorModal')">&times;</button>
+      <h2>Add New Project</h2>
+      <div class="editor-notice">
+        <strong>How publishing works:</strong> Add your project details and select images (or check the NDA box for proprietary work). For videos, paste a YouTube link (e.g., <code>https://youtu.be/VIDEO_ID</code> or <code>https://www.youtube.com/watch?v=VIDEO_ID</code>) or a relative MP4 path. Once saved, click <strong>"Export HTML"</strong> in the top bar to download your updated <code>index.html</code>.
+      </div>
+
+      <form id="projectForm" onsubmit="saveProject(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Project Title *</label>
+            <input type="text" id="pTitle" required placeholder="e.g., Autonomous Mobile Robot Chassis" />
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="pCategory">
+              <option value="Product Design">Product Design</option>
+              <option value="Structural & FEA">Structural &amp; FEA</option>
+              <option value="Manufacturing">Manufacturing</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Role &amp; Organization *</label>
+            <input type="text" id="pRole" required placeholder="e.g., Lead Designer &bull; UC Berkeley MEng" />
+          </div>
+          <div class="form-group">
+            <label>Timeline *</label>
+            <input type="text" id="pTimeline" required placeholder="e.g., Sep 2026 – Dec 2026" />
+          </div>
+          <div class="form-group">
+            <label>Key Metric / Award</label>
+            <input type="text" id="pMetric" placeholder="e.g., 35% Weight Reduction &bull; FoS 2.8" />
+          </div>
+          <div class="form-group">
+            <label>Tools &amp; Skills (comma-separated)</label>
+            <input type="text" id="pTools" placeholder="SolidWorks, FEA, GD&T, CNC Machining" />
+          </div>
+          <div class="form-group full">
+            <label>Demo Video (YouTube URL or MP4 Path, optional)</label>
+            <input type="text" id="pVideo" placeholder="e.g., https://www.youtube.com/watch?v=YOUR_VIDEO_ID" />
+          </div>
+          <div class="form-group">
+            <label class="checkbox-row">
+              <input type="checkbox" id="pOngoing" />
+              Mark as Ongoing Project (places in Ongoing section)
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-row">
+              <input type="checkbox" id="pNda" />
+              NDA Protected (uses clean schematic/metric card)
+            </label>
+          </div>
+          <div class="form-group full">
+            <label>Short Card Summary *</label>
+            <textarea id="pSummary" required placeholder="2-sentence overview shown on the main portfolio card."></textarea>
+          </div>
+          <div class="form-group full">
+            <label>Problem &amp; Engineering Approach</label>
+            <textarea id="pProblem" placeholder="Describe design constraints, CAD architecture, material choices, and analysis."></textarea>
+          </div>
+          <div class="form-group full">
+            <label>Validation &amp; Results</label>
+            <textarea id="pResults" placeholder="Describe FEA results, physical testing, tolerances achieved, or cost/time impact."></textarea>
+          </div>
+          <div class="form-group full">
+            <label>Upload Project Pictures (JPG/PNG recommended)</label>
+            <input type="file" id="pImages" accept="image/*" multiple />
+          </div>
+        </div>
+        <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem; justify-content: flex-end;">
+          <button type="button" class="btn" onclick="closeModal('editorModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Project to Portfolio</button>
+        </div>
+      </form>
+
+      <hr style="margin: 2rem 0; border: none; border-top: 1px solid var(--border);" />
+      <h3>Manage Existing Projects</h3>
+      <div id="manageList" style="margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem;"></div>
+    </div>
+  </div>
+
+  <!-- Embedded Portfolio Data (Automatically updated when you export) -->
+  <script id="portfolio-data" type="application/json">
+[
+  {
+    "id": "berkeley-capstone",
+    "title": "UC Berkeley MEng Product Design Capstone",
+    "category": "Product Design",
+    "role": "MEng Candidate • UC Berkeley",
+    "timeline": "2026 – May 2027",
+    "metric": "In Progress • Concept Architecture & CAD Prototyping",
+    "tools": ["SolidWorks", "Product Design", "DFM", "Prototyping"],
+    "ongoing": true,
+    "nda": true,
+    "summary": "Developing an end-to-end mechanical product solution as part of the UC Berkeley Master of Engineering in Product Design curriculum, progressing from user needs and CAD modeling to functional hardware prototyping.",
+    "problem": "Translating open-ended user and market requirements into defined engineering specifications, mechanism architectures, and manufacturable subassemblies.",
+    "results": "Currently iterating on parametric CAD models, tolerance stack-ups, and rapid prototypes ahead of final validation.",
+    "video": "",
+    "images": []
+  },
+  {
+    "id": "sts-pressure-plates",
+    "title": "STS Pressure Sensing Plates",
+    "category": "Product Design",
+    "role": "Project Team • UC Berkeley MEng",
+    "timeline": "Fall 2026",
+    "metric": "Dual Load-Sensing Footpad & Seatpad • Real-Time Web Dashboard",
+    "tools": ["CAD", "Load Cells", "ESP32", "3D Printing", "Prototyping"],
+    "ongoing": false,
+    "nda": false,
+    "summary": "Built and demonstrated a portable dual-platform sit-to-stand (STS) weight-distribution and postural asymmetry sensing system combining load-cell hardware with a live web dashboard.",
+    "problem": "Clinical sit-to-stand assessments often rely on visual observation or force-plate systems costing over $3,000. Our goal was to engineer an affordable, portable platform that quantifies left-right weight distribution across both seat and foot contacts during STS transitions.",
+    "results": "Integrated sixteen 50 kg load cells with HX711 amplifiers, an ESP32 microcontroller, 1/2-inch MDF plates, and custom 3D-printed retaining brackets. Successfully demoed live sensor readouts and real-time asymmetry plots via a custom browser dashboard.",
+    "video": "https://youtu.be/WCwfwG-gKUI",
+    "images": [
+      "media/sts-pads/final-prototype-dashboard.jpg",
+      "media/sts-pads/dashboard-1.jpg",
+      "media/sts-pads/inside-wiring.jpg",
+      "media/sts-pads/user-demo.jpg"
+    ]
+  },
+  {
+    "id": "storm-drain",
+    "title": "Self-Clearing Storm Drain Grate",
+    "category": "Product Design",
+    "role": "Senior Design Team • Purdue University",
+    "timeline": "Jan 2024 – Apr 2024",
+    "metric": "1st Place Malott Manufacturing Award • >2 Metric Ton Load Capacity",
+    "tools": ["SolidWorks", "FEA", "GD&T", "DFM"],
+    "ongoing": false,
+    "nda": false,
+    "summary": "Designed a mechanically actuated storm drain grate utilizing moving components to automatically clear street debris clogs without external electrical power.",
+    "problem": "Municipal storm drains clog rapidly during heavy rainfall, causing localized street flooding. Our objective was to engineer a passive/mechanical clearing mechanism capable of withstanding heavy vehicular traffic while remaining manufacturable at scale.",
+    "results": "Verified structural survival under >2 metric tons of load via finite element analysis in SolidWorks Simulation. Delivered complete manufacturing drawing packages with full GD&T tolerances, winning 1st Place for the Malott Manufacturing Award.",
+    "video": "https://youtu.be/NLS53CjbUWE",
+    "images": [
+      "media/storm-drain/final-product.jpg",
+      "media/storm-drain/gear-mechanism.jpg",
+      "media/storm-drain/product-with-poster.jpg"
+    ]
+  },
+  {
+    "id": "steel-cart",
+    "title": "6,000 lb Heavy-Duty Steel Transport Cart",
+    "category": "Structural & FEA",
+    "role": "Applications Engineering Co-op • Altec Industries",
+    "timeline": "Jan 2023 – May 2023",
+    "metric": "6,000 lb Rated Payload • Shop & Customer Deployed",
+    "tools": ["SolidWorks", "FEA", "Teamcenter", "GD&T"],
+    "ongoing": false,
+    "nda": true,
+    "summary": "Engineered, analyzed, and physically load-tested an industrial transport cart rated to safely move 6,000 lbs of raw steel stock across manufacturing facilities.",
+    "problem": "Plant operations required a custom heavy-load cart with strict deflection and safety factor margins under uneven loading conditions, integrated into existing PLM workflows.",
+    "results": "Modeled weldments and assemblies in SolidWorks managed via Siemens Teamcenter, validated frame stresses using FEA, physically load-tested the prototype, and authored technical fabrication drawings and installation manuals.",
+    "video": "",
+    "images": []
+  },
+  {
+    "id": "micro-3d-printer",
+    "title": "Micro-Scale 3D Printer Print Bed Redesign",
+    "category": "Product Design",
+    "role": "Undergraduate Research Assistant • Purdue University",
+    "timeline": "Aug 2023 – May 2024",
+    "metric": "Improved Print Quality & Bed Leveling Repeatability",
+    "tools": ["Autodesk Fusion 360", "Precision Mounting", "Prototyping"],
+    "ongoing": false,
+    "nda": true,
+    "summary": "Redesigned the print bed mounting system for a micro-scale additive manufacturing platform to improve dimensional accuracy and operator usability.",
+    "problem": "At micro-scale print resolutions, minor mechanical play or thermal/mounting distortion in the build plate directly degrades layer adhesion and feature fidelity.",
+    "results": "Engineered a precision print bed mounting assembly in Autodesk Fusion 360 that simplified removal/re-installation while maintaining repeatable build-plane alignment.",
+    "video": "",
+    "images": []
+  },
+  {
+    "id": "paint-coverings",
+    "title": "Reusable Vehicle Paint Masking Coverings",
+    "category": "Manufacturing",
+    "role": "Manufacturing Engineering Co-op • Altec Industries",
+    "timeline": "Aug 2021 – Dec 2021",
+    "metric": "$2,553 Annual Material Savings • Faster Prep Cycle",
+    "tools": ["SolidWorks", "DFM", "Lean Manufacturing"],
+    "ongoing": false,
+    "nda": true,
+    "summary": "Designed custom-fitted reusable protective coverings in SolidWorks for utility vehicle painting operations, eliminating single-use masking waste.",
+    "problem": "Technicians spent excessive prep time applying disposable masking materials before spray painting, generating recurring consumable costs and shop waste.",
+    "results": "Created durable, quick-install reusable coverings tailored to vehicle subassemblies, accelerating paint booth throughput and saving ~$2,553 annually in materials.",
+    "video": "",
+    "images": []
+  },
+  {
+    "id": "ecomake-bike",
+    "title": "Bicycle-Driven Electricity Generator",
+    "category": "Product Design",
+    "role": "Mechanical Design Lead • Purdue EcoMake",
+    "timeline": "Oct 2020",
+    "metric": "2nd Place • Purdue EcoMake Competition",
+    "tools": ["Siemens NX 12.0", "Mechanical Assembly", "Prototyping"],
+    "ongoing": false,
+    "nda": false,
+    "summary": "Led the mechanical design and assembly of a human-powered electrical generation unit mounted to a standard bicycle frame.",
+    "problem": "Needed a rigid, adjustable mounting bracket to couple an electric generator to a bicycle drivetrain without frame damage or belt slippage under high pedaling torque.",
+    "results": "Designed custom motor mounts in Siemens NX 12.0, integrated the mechanical-electrical drivetrain, and secured 2nd Place overall in the competition.",
+    "video": "https://youtu.be/c3eTerIBC3o",
+    "images": [
+      "media/ecomake/device.jpg"
+    ]
+  }
+]
+  </script>
+
+  <script>
+    let projects = JSON.parse(document.getElementById('portfolio-data').textContent);
+    let currentFilter = 'All';
+
+    function buildCardVisual(p) {
+      if (p.images && p.images.length > 0) {
+        return `
+          <div class="card-media">
+            <img class="card-img" src="${p.images[0]}" alt="${escapeHtml(p.title)}" onerror="this.parentElement.innerHTML=ndaFallbackHtml(${JSON.stringify(p.metric || p.category).replace(/"/g, '&quot;')}, 'Image not found yet — add converted JPG in media/ folder')" />
+            ${p.video ? `<span class="video-badge">&#9654; Demo Video</span>` : ''}
+          </div>
+        `;
+      }
+      return `<div class="card-media">${ndaFallbackHtml(p.metric || p.category, 'This project is protected by a Non-Disclosure Agreement (NDA).')}</div>`;
+    }
+
+    function ndaFallbackHtml(highlight, note) {
+      return `
+        <div class="card-nda-banner">
+          <span class="nda-pill">&#128274; Protected by NDA</span>
+          <div class="nda-highlight">${escapeHtml(highlight)}</div>
+          <div class="nda-subnote">${escapeHtml(note)}</div>
+        </div>
+      `;
+    }
+
+    function buildCardHtml(p) {
+      const hasImages = p.images && p.images.length > 0;
+      return `
+        <article class="card" onclick="openDetail('${p.id}')">
+          ${buildCardVisual(p)}
+          <div class="card-body">
+            <div class="card-top-row">
+              <div class="card-meta">${escapeHtml(p.role)} &bull; ${escapeHtml(p.timeline)}</div>
+              ${p.ongoing ? `<span class="status-pill"><span class="status-dot"></span>In Progress</span>` : ''}
+            </div>
+            <h2 class="card-title">${escapeHtml(p.title)}</h2>
+            ${p.metric && hasImages ? `<div class="card-metric">${escapeHtml(p.metric)}</div>` : ''}
+            <p class="card-desc">${escapeHtml(p.summary)}</p>
+            <div class="card-footer">
+              <div class="tags">
+                ${(p.tools || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
+              </div>
+              <span class="card-arrow">&rarr;</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProjects() {
+      const ongoingList = projects.filter(p => p.ongoing);
+      const ongoingSection = document.getElementById('ongoingSection');
+      const ongoingGrid = document.getElementById('ongoingGrid');
+
+      if (ongoingList.length > 0) {
+        ongoingSection.style.display = 'block';
+        ongoingGrid.innerHTML = ongoingList.map(buildCardHtml).join('');
+      } else {
+        ongoingSection.style.display = 'none';
+      }
+
+      const completedList = projects.filter(p => !p.ongoing);
+      const filtered = currentFilter === 'All'
+        ? completedList
+        : completedList.filter(p => p.category === currentFilter);
+
+      document.getElementById('projectGrid').innerHTML = filtered.map(buildCardHtml).join('');
+    }
+
+    function openDetail(id) {
+      const p = projects.find(item => item.id === id);
+      if (!p) return;
+
+      const hasImages = p.images && p.images.length > 0;
+      const content = document.getElementById('detailContent');
+      content.innerHTML = `
+        <button class="modal-close" onclick="closeModal('detailModal')">&times;</button>
+        <div class="card-meta" style="margin-bottom:0.35rem;">${escapeHtml(p.category)} &bull; ${escapeHtml(p.timeline)} ${p.ongoing ? '&bull; Ongoing' : ''}</div>
+        <h2 style="font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.25rem;">${escapeHtml(p.title)}</h2>
+        <div style="color: var(--text-secondary); font-weight: 500; margin-bottom: 0.5rem;">${escapeHtml(p.role)}</div>
+        ${p.metric ? `<div class="card-metric" style="font-size: 0.92rem;">${escapeHtml(p.metric)}</div>` : ''}
+        <div class="tags" style="margin-bottom: 1.15rem;">
+          ${(p.tools || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
+        </div>
+
+        ${(p.nda || !hasImages) ? `
+          <div class="modal-nda-box">
+            <strong>Confidentiality Notice:</strong> This project is protected by a Non-Disclosure Agreement (NDA). Proprietary CAD assemblies, drawings, and photographs are omitted; engineering methodology and outcomes are summarized below.
+          </div>
+        ` : ''}
+
+        ${renderVideoHtml(p.video)}
+
+        ${hasImages ? `
+          <div class="modal-gallery">
+            ${p.images.map(img => `<img src="${img}" alt="${escapeHtml(p.title)}" />`).join('')}
+          </div>
+        ` : ''}
+
+        <div class="modal-section">
+          <h4>Overview</h4>
+          <p>${escapeHtml(p.summary)}</p>
+        </div>
+        ${p.problem ? `
+          <div class="modal-section">
+            <h4>Problem &amp; Engineering Approach</h4>
+            <p>${escapeHtml(p.problem)}</p>
+          </div>
+        ` : ''}
+        ${p.results ? `
+          <div class="modal-section">
+            <h4>${p.ongoing ? 'Current Progress &amp; Next Steps' : 'Validation &amp; Results'}</h4>
+            <p>${escapeHtml(p.results)}</p>
+          </div>
+        ` : ''}
+      `;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function openEditor() {
+      renderManageList();
+      document.getElementById('editorModal').classList.add('open');
+    }
+
+    function getYouTubeEmbedUrl(url) {
+      if (!url) return null;
+      const trimmed = url.trim();
+      const match = trimmed.match(/(?:youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      if (match && match[1]) {
+        return `https://www.youtube.com/embed/${match[1]}?rel=0`;
+      }
+      return null;
+    }
+
+    function renderVideoHtml(videoUrl) {
+      if (!videoUrl) return '';
+      const ytEmbed = getYouTubeEmbedUrl(videoUrl);
+      if (ytEmbed) {
+        return `
+          <div class="modal-video-wrap is-embed">
+            <iframe
+              src="${ytEmbed}"
+              title="Project demo video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+        `;
+      }
+      return `
+        <div class="modal-video-wrap">
+          <video controls preload="metadata">
+            <source src="${escapeHtml(videoUrl)}" type="video/mp4" />
+            Your browser does not support embedded video playback.
+          </video>
+        </div>
+      `;
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.querySelectorAll('video').forEach(v => v.pause());
+      modal.querySelectorAll('iframe').forEach(f => { f.src = f.src; });
+      modal.classList.remove('open');
+    }
+
+    function renderManageList() {
+      const list = document.getElementById('manageList');
+      list.innerHTML = projects.map((p, idx) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; padding:0.65rem 0.9rem; border:1px solid var(--border); border-radius:8px; background:var(--surface);">
+          <div>
+            <strong>${escapeHtml(p.title)}</strong>
+            <span style="font-size:0.78rem; color:var(--text-muted); margin-left:0.4rem;">
+              ${p.ongoing ? '[Ongoing]' : ''} ${p.nda ? '[NDA]' : ''} (${p.images ? p.images.length : 0} photos${p.video ? ', 1 video' : ''})
+            </span>
+          </div>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <button class="btn" style="padding:0.3rem 0.6rem; font-size:0.78rem;" onclick="toggleFlag(${idx}, 'ongoing')">
+              ${p.ongoing ? 'Mark Completed' : 'Move to Ongoing'}
+            </button>
+            <button class="btn" style="padding:0.3rem 0.6rem; font-size:0.78rem;" onclick="toggleFlag(${idx}, 'nda')">
+              ${p.nda ? 'Unset NDA' : 'Set NDA'}
+            </button>
+            <label class="btn" style="padding:0.3rem 0.6rem; font-size:0.78rem; cursor:pointer;">
+              + Photos
+              <input type="file" accept="image/*" multiple style="display:none;" onchange="appendPhotos(${idx}, this.files)" />
+            </label>
+            <button class="btn btn-danger" style="padding:0.3rem 0.6rem; font-size:0.78rem;" onclick="deleteProject(${idx})">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFlag(index, key) {
+      projects[index][key] = !projects[index][key];
+      renderProjects();
+      renderManageList();
+    }
+
+    async function filesToBase64(fileList) {
+      const promises = Array.from(fileList).map(file => new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.readAsDataURL(file);
+      }));
+      return Promise.all(promises);
+    }
+
+    async function appendPhotos(index, files) {
+      if (!files || !files.length) return;
+      const base64Images = await filesToBase64(files);
+      projects[index].images = [...(projects[index].images || []), ...base64Images];
+      projects[index].nda = false;
+      renderProjects();
+      renderManageList();
+    }
+
+    async function saveProject(e) {
+      e.preventDefault();
+      const files = document.getElementById('pImages').files;
+      const images = await filesToBase64(files);
+
+      const newProject = {
+        id: 'proj-' + Date.now(),
+        title: document.getElementById('pTitle').value.trim(),
+        category: document.getElementById('pCategory').value,
+        role: document.getElementById('pRole').value.trim(),
+        timeline: document.getElementById('pTimeline').value.trim(),
+        metric: document.getElementById('pMetric').value.trim(),
+        tools: document.getElementById('pTools').value.split(',').map(s => s.trim()).filter(Boolean),
+        video: document.getElementById('pVideo').value.trim(),
+        ongoing: document.getElementById('pOngoing').checked,
+        nda: document.getElementById('pNda').checked,
+        summary: document.getElementById('pSummary').value.trim(),
+        problem: document.getElementById('pProblem').value.trim(),
+        results: document.getElementById('pResults').value.trim(),
+        images
+      };
+
+      projects.unshift(newProject);
+      document.getElementById('projectForm').reset();
+      renderProjects();
+      renderManageList();
+    }
+
+    function deleteProject(index) {
+      projects.splice(index, 1);
+      renderProjects();
+      renderManageList();
+    }
+
+    function exportHTML() {
+      document.getElementById('portfolio-data').textContent = '\n' + JSON.stringify(projects, null, 2) + '\n  ';
+      closeModal('detailModal');
+      closeModal('editorModal');
+
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      a.click();
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    document.getElementById('filterBar').addEventListener('click', e => {
+      if (!e.target.classList.contains('filter-btn')) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      currentFilter = e.target.dataset.filter;
+      renderProjects();
+    });
+
+    renderProjects();
+  </script>
+</body>
+</html>
