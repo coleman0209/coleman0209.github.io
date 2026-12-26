@@ -888,6 +888,10 @@
       .resume-frame-wrap { display: none; }
       .resume-mobile-msg { display: block; }
     }
+  
+    /* Keep the page still while a pop-up is open */
+    html:has(.modal-backdrop.open), html:has(.lightbox.open) { overflow: hidden; scrollbar-gutter: stable; }
+    .modal-backdrop, .modal, .lightbox { overscroll-behavior: contain; }
   </style>
 </head>
 <body>
@@ -919,7 +923,7 @@
           </div>
         </div>
         <p>
-          MEng candidate in Mechanical Engineering (Product Design) at UC Berkeley and BS in Mechanical Engineering graduate from Purdue University, with industry experience at Intel Corporation and Altec Industries. Strongly interested in mechanical design and CAD, turning engineering concepts into validated, manufacturable hardware.
+          MEng candidate in Mechanical Engineering (Product Design) at UC Berkeley and BS in Mechanical Engineering graduate from Purdue University, with industry experience at Intel Corporation and Altec Industries. I design mechanical hardware in CAD and take it through validation and manufacturing. Seeking a mechanical design engineering role starting mid-2027.
         </p>
         <div class="hero-cta-row">
           <a class="btn btn-accent" href="#projectsSection">Explore Projects</a>
@@ -930,7 +934,7 @@
         </div>
         <div class="credentials">
           <span class="cred-tag">UC Berkeley MEng '27</span>
-          <span class="cred-tag">Purdue BSME '24</span>
+          <span class="cred-tag">Purdue BSME '24, GPA 3.78</span>
           <span class="cred-tag">Certified SolidWorks Professional (CSWP)</span>
           <span class="cred-tag">Engineer-in-Training (EIT)</span>
         </div>
@@ -956,7 +960,7 @@
         </div>
         <div class="tools-box">
           <h3>Core Technical Stack</h3>
-          <p>SolidWorks, Siemens NX 12.0, Fusion 360, Ansys, Abaqus CAE, GD&amp;T, Teamcenter, Python, SQL</p>
+          <p>SolidWorks, Siemens NX 12.0, Fusion 360, Ansys, Abaqus CAE, GD&amp;T, Teamcenter, Python, SQL, MATLAB</p>
         </div>
       </div>
     </section>
@@ -1150,7 +1154,7 @@
   },
   {
     "id": "sts-pressure-plates",
-    "title": "STS Pressure Sensing Plates",
+    "title": "Sit-to-Stand Pressure Sensing Plates",
     "category": "Product Design",
     "role": "Project Team \u2022 UC Berkeley MEng",
     "timeline": "Fall 2026",
@@ -1165,7 +1169,7 @@
     "ongoing": false,
     "nda": false,
     "summary": "Built and demonstrated a portable dual-platform sit-to-stand (STS) weight-distribution and postural asymmetry sensing system combining load-cell hardware with a live web dashboard.",
-    "problem": "Clinical sit-to-stand assessments often rely on visual observation or force-plate systems costing over $3,000. Our goal was to engineer an affordable, portable platform that quantifies left-right weight distribution across both seat and foot contacts during STS transitions.",
+    "problem": "Clinical sit-to-stand assessments often rely on visual observation or force-plate systems costing over $3,000. Our goal was to engineer an affordable, portable platform that quantifies left-right weight distribution across both seat and foot contacts during STS transitions. The design also aims to let patients run the assessment at home and monitor their own weight asymmetry. We chose the load-monitoring chair concept with a Pugh decision matrix, weighing safety, usability and simplicity, then built a low-fidelity cardboard prototype to check ergonomics, sensor spacing and cable routing.",
     "results": "Integrated sixteen 50 kg load cells with HX711 amplifiers, an ESP32 microcontroller, 1/2-inch MDF plates, and custom 3D-printed retaining brackets. Successfully demoed live sensor readouts and real-time asymmetry plots via a custom browser dashboard.",
     "video": "https://youtu.be/WCwfwG-gKUI",
     "images": [
@@ -1175,7 +1179,9 @@
       "final prototype inside wiring.jpg",
       "user demo.jpg"
     ],
-    "posterPdf": "MEC278_Final_Poster.pdf"
+    "posterPdf": "MEC278_Final_Poster.pdf",
+    "contribution": "On a team of five, I worked on market research, concept generation and sketches, material selection and sourcing, 3D printing parts, building the low-fidelity prototype, electronic wiring, mechanical assembly, testing and documentation, and led the final report.",
+    "mechanism": "The seat and floor platforms share one modular design: two MDF plates, 3D-printed corner brackets and eight 50 kg load cells, two per corner. An ESP32 reads the sensors and transmits wirelessly to a web interface that shows lateral and anterior-posterior asymmetry in real time, both numerically and graphically."
   },
   {
     "id": "storm-drain",
@@ -1192,15 +1198,59 @@
     ],
     "ongoing": false,
     "nda": false,
-    "summary": "Designed a mechanically actuated storm drain grate utilizing moving components to automatically clear street debris clogs without external electrical power.",
-    "problem": "Municipal storm drains clog rapidly during heavy rainfall, causing localized street flooding. Our objective was to engineer a passive/mechanical clearing mechanism capable of withstanding heavy vehicular traffic while remaining manufacturable at scale.",
-    "results": "Validated infinite-life fatigue performance up to >5,300 lbf midspan load (FoS > 2.5 for a passenger truck wheel load) via finite element analysis in SolidWorks Simulation. Delivered complete manufacturing drawing packages with full GD&T tolerances, winning 1st Place for the Malott Manufacturing Award.",
+    "summary": "Designed a self-clearing storm drain grate that uses motor-driven rollers to remove street debris, running on a 12V battery with no external power connection. I designed all of the components and the full assembly in SolidWorks.",
+    "problem": "Municipal storm drains clog rapidly during heavy rainfall, causing localized street flooding. Our objective was to engineer a self-contained clearing mechanism capable of withstanding heavy vehicular traffic while remaining manufacturable at scale.",
+    "results": "Validated infinite-life fatigue performance up to >5,300 lbf midspan load (FoS > 2.5 for a passenger truck wheel load) via finite element analysis in SolidWorks Simulation. Delivered complete manufacturing drawing packages with full GD&T tolerances, winning 1st Place for the Malott Manufacturing Award. Safety was also a major design consideration: the design minimizes pinch points, and we deliberately chose a weaker motor so that a trapped person or animal could easily overpower it. In testing, the grate successfully cleared leaves, sticks and mud that we placed on it. The final product cost $337.44, with estimated annual savings of $10,000 for Lafayette, IN, not counting prevented infrastructure damage.",
     "video": "https://youtu.be/NLS53CjbUWE",
     "images": [
       "final product.jpg",
       "gear mechanism.jpg",
       "product with poster.jpg"
-    ]
+    ],
+    "contribution": "On a team of six, I designed all of the components and the assembly in SolidWorks, built two prototypes ahead of the final product, did the gear ratio calculations and SolidWorks simulations, created the technical drawings with GD&T, and took part in assembly and testing.",
+    "mechanism": "Five 2-inch diameter steel tubes spin in the same direction to clear debris. An Arduino-controlled stepper motor drives them through a reduction gear, drivetrain and bevel gears, running on a 12V battery at a duty cycle under 1%."
+  },
+  {
+    "id": "intel-tool-install",
+    "title": "Advanced Packaging Tool Installation & Qualification",
+    "category": "Manufacturing",
+    "role": "Module Engineer, Advanced Packaging \u2022 Intel Corporation",
+    "timeline": "Jul 2024 \u2013 Jul 2026",
+    "metric": "2 New Tools Installed & Qualified",
+    "tools": [
+      "Tool Installation",
+      "Tool Qualification",
+      "Safety Checks",
+      "Supplier Coordination",
+      "Training"
+    ],
+    "ongoing": false,
+    "summary": "Owned the safe installation and qualification of 2 new advanced packaging tools.",
+    "problem": "Each tool involves chemical and other equipment hazards, so it had to be installed correctly and safely, then perform at or above the fleet baseline. I worked with equipment supplier engineers, Intel construction managers and trade companies (electrical, chemical delivery, abatement and others), and performed safety checks during installation.",
+    "results": "Tested each tool against the fleet performance baseline and, where it fell short, worked with supplier engineers to fix it. Also trained multiple coworkers to carry out this installation and qualification process.",
+    "video": "",
+    "images": [],
+    "nda": true
+  },
+  {
+    "id": "intel-wafer-clean",
+    "title": "Wafer Cleaning Process Optimization",
+    "category": "Manufacturing",
+    "role": "Module Engineer, Advanced Packaging \u2022 Intel Corporation",
+    "timeline": "Jul 2024 \u2013 Jul 2026",
+    "metric": "Reduced Cycle Duration & Chemical Consumption",
+    "tools": [
+      "Design of Experiments",
+      "Process Optimization",
+      "Advanced Packaging"
+    ],
+    "ongoing": false,
+    "summary": "Designed experiments on a wafer cleaning process, reducing cycle duration and chemical consumption.",
+    "problem": "The cleaning step needs to get wafers clean without using more time or chemical than necessary. I designed tests that varied parameters within the cleaning process, across different wafer types.",
+    "results": "Identified which factors affected wafer cleanliness and which made no difference. The optimization reduced both cycle duration and chemical consumption.",
+    "video": "",
+    "images": [],
+    "nda": true
   },
   {
     "id": "steel-cart",
@@ -1208,7 +1258,7 @@
     "category": "Structural & FEA",
     "role": "Applications Engineering Co-op \u2022 Altec Industries",
     "timeline": "Jan 2023 \u2013 May 2023",
-    "metric": "6,000 lb Rated Payload \u2022 In-House Plant Deployed",
+    "metric": "6,000 lb Rated Payload \u2022 FEA Validated",
     "tools": [
       "SolidWorks",
       "FEA",
@@ -1216,74 +1266,13 @@
       "GD&T"
     ],
     "ongoing": false,
-    "nda": true,
-    "summary": "Engineered, analyzed, and physically load-tested an industrial transport cart rated to safely move 6,000 lbs of raw steel stock across manufacturing facilities.",
-    "problem": "Plant operations required a custom heavy-load cart with strict deflection and safety factor margins under uneven loading conditions, integrated into existing PLM workflows.",
-    "results": "Modeled weldments and assemblies in SolidWorks managed via Siemens Teamcenter, validated frame stresses using FEA, physically load-tested the prototype, and authored technical fabrication drawings and installation manuals for in-house plant use.",
-    "video": "",
-    "images": []
-  },
-  {
-    "id": "micro-3d-printer",
-    "title": "Micro-Scale 3D Printer Print Bed Redesign",
-    "category": "Product Design",
-    "role": "Undergraduate Research Assistant \u2022 Purdue University",
-    "timeline": "Aug 2023 \u2013 May 2024",
-    "metric": "Improved Print Quality & Bed Leveling Repeatability",
-    "tools": [
-      "Autodesk Fusion 360",
-      "Precision Mounting",
-      "Prototyping"
-    ],
-    "ongoing": false,
-    "nda": true,
-    "summary": "Redesigned the print bed mounting system for a micro-scale additive manufacturing platform to improve dimensional accuracy and operator usability.",
-    "problem": "At micro-scale print resolutions, minor mechanical play or thermal/mounting distortion in the build plate directly degrades layer adhesion and feature fidelity.",
-    "results": "Engineered a precision print bed mounting assembly in Autodesk Fusion 360 that simplified removal/re-installation while maintaining repeatable build-plane alignment.",
-    "video": "",
-    "images": []
-  },
-  {
-    "id": "paint-coverings",
-    "title": "Reusable Vehicle Paint Masking Coverings",
-    "category": "Manufacturing",
-    "role": "Manufacturing Engineering Co-op \u2022 Altec Industries",
-    "timeline": "Aug 2021 \u2013 Dec 2021",
-    "metric": "Reduced Single-Use Waste \u2022 Faster Prep Cycle",
-    "tools": [
-      "SolidWorks",
-      "DFM",
-      "Lean Manufacturing"
-    ],
-    "ongoing": false,
-    "nda": true,
-    "summary": "Designed custom-fitted reusable protective coverings in SolidWorks for utility vehicle painting operations, eliminating single-use masking waste.",
-    "problem": "Technicians spent excessive prep time applying disposable masking materials before spray painting, generating recurring consumable costs and shop waste.",
-    "results": "Created durable, quick-install reusable coverings tailored to vehicle subassemblies, accelerating paint booth throughput and eliminating single-use masking waste.",
-    "video": "",
-    "images": []
-  },
-  {
-    "id": "ecomake-bike",
-    "title": "Bicycle-Driven Electricity Generator",
-    "category": "Product Design",
-    "role": "Mechanical Design Lead \u2022 Purdue EcoMake",
-    "timeline": "Oct 2020",
-    "metric": "2nd Place \u2022 Purdue EcoMake Competition",
-    "tools": [
-      "Siemens NX 12.0",
-      "Mechanical Assembly",
-      "Prototyping"
-    ],
-    "ongoing": false,
     "nda": false,
-    "summary": "Led the mechanical design and assembly of a human-powered electrical generation unit mounted to a standard bicycle frame.",
-    "problem": "Needed a rigid, adjustable mounting bracket to couple an electric generator to a bicycle drivetrain without frame damage or belt slippage under high pedaling torque.",
-    "results": "Designed custom motor mounts in Siemens NX 12.0, integrated the mechanical-electrical drivetrain, and secured 2nd Place overall in the competition.",
-    "video": "https://youtu.be/c3eTerIBC3o",
-    "images": [
-      "device.jpg"
-    ]
+    "summary": "Designed and FEA-validated an industrial transport cart rated to move 6,000 lbs of raw steel stock across manufacturing facilities.",
+    "problem": "Plant operations required a custom heavy-load cart with strict deflection and safety factor margins under uneven loading conditions, integrated into existing PLM workflows.",
+    "results": "Modeled weldments and assemblies in SolidWorks managed via Siemens Teamcenter, validated frame stresses using FEA, and authored technical fabrication drawings.",
+    "video": "",
+    "images": [],
+    "withheld": "Photos not shown (company property)"
   }
 ]
   </script>
@@ -1301,6 +1290,7 @@
           </div>
         `;
       }
+      if (p.withheld) return `<div class="card-media"><div class="card-nda-banner"><span class="nda-pill">${escapeHtml(p.withheld)}</span><div class="nda-highlight">${escapeHtml(p.metric || p.category)}</div></div></div>`;
       return `<div class="card-media">${ndaFallbackHtml(p.metric || p.category, 'This project is protected by a Non-Disclosure Agreement (NDA).')}</div>`;
     }
 
@@ -1317,7 +1307,7 @@
     function buildCardHtml(p) {
       const hasImages = p.images && p.images.length > 0;
       return `
-        <article class="card" onclick="openDetail('${p.id}')">
+        <article class="card" tabindex="0" onclick="openDetail('${p.id}')" onkeydown="if(event.key==='Enter') openDetail('${p.id}')">
           ${buildCardVisual(p)}
           <div class="card-body">
             <div class="card-top-row">
@@ -1374,7 +1364,7 @@
           ${(p.tools || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
         </div>
 
-        ${(p.nda || !hasImages) ? `
+        ${p.withheld ? `<div class="modal-nda-box">${escapeHtml(p.withheld)}</div>` : (p.nda || !hasImages) ? `
           <div class="modal-nda-box">
             <strong>Confidentiality Notice:</strong> This project is protected by a Non-Disclosure Agreement (NDA). Proprietary CAD assemblies, drawings, and photographs are omitted; engineering methodology and outcomes are summarized below.
           </div>
@@ -1409,6 +1399,8 @@
             <p>${escapeHtml(p.problem)}</p>
           </div>
         ` : ''}
+        ${p.contribution ? `<div class="modal-section"><h4>My Role</h4><p>${escapeHtml(p.contribution)}</p></div>` : ''}
+        ${p.mechanism ? `<div class="modal-section"><h4>How It Works</h4><p>${escapeHtml(p.mechanism)}</p></div>` : ''}
         ${p.results ? `
           <div class="modal-section">
             <h4>${p.ongoing ? 'Current Progress &amp; Next Steps' : 'Validation &amp; Results'}</h4>
